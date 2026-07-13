@@ -30,14 +30,17 @@ export default function HeroSection() {
   }
 
   return (
-    <section id="home" className="pt-20 pb-20 px-6">
+    <section id="home" className="relative overflow-hidden px-4 pb-16 pt-14 sm:px-6 sm:pb-20 sm:pt-20">
+      <div className="hero-orb hero-orb-one" />
+      <div className="hero-orb hero-orb-two" />
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-center min-h-[calc(100vh-200px)]">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-12 md:items-center md:min-h-[calc(100vh-200px)]">
           {/* Left Side - Content */}
           <div ref={leftRef} className="fade-in-left space-y-6">
             {/* Name */}
             <div>
-              <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent mb-2">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 dark:border-violet-900 dark:bg-violet-950/60 dark:text-violet-200"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Available for opportunities</p>
+              <h1 className="text-5xl md:text-7xl font-black tracking-tight bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent mb-2">
                 Wasim Ansari
               </h1>
               <div className="h-1 w-20 bg-gradient-to-r from-blue-500 to-purple-600"></div>
@@ -49,7 +52,7 @@ export default function HeroSection() {
                 Software Engineer
               </h2>
               <p className="text-lg text-gray-500 dark:text-gray-400 mt-1">
-                Full Stack Developer | Laravel & React Specialist
+                Full Stack Developer · Laravel & React Specialist
               </p>
             </div>
 
@@ -65,18 +68,26 @@ export default function HeroSection() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex gap-4 pt-6">
+            <div className="flex flex-wrap gap-3 pt-6 sm:gap-4">
               <a
                 href="#projects"
-                className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg transition-shadow"
+                className="rounded-md bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-950/15 transition hover:-translate-y-0.5 hover:bg-violet-600 dark:bg-violet-500 dark:hover:bg-violet-400"
               >
                 View My Work
               </a>
               <a
                 href="#contact"
-                className="px-8 py-3 border-2 border-blue-500 dark:border-blue-400 text-blue-500 dark:text-blue-400 rounded-lg font-semibold hover:bg-blue-50 dark:hover:bg-gray-900 transition-colors"
+                className="rounded-md border border-slate-200 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               >
                 Get In Touch
+              </a>
+              <a
+                href="/Wasim_Ansari_resume.pdf"
+                download
+                className="hidden items-center gap-2 rounded-md px-3 py-3 text-sm font-semibold text-slate-600 transition hover:text-violet-700 sm:inline-flex dark:text-slate-300 dark:hover:text-violet-300"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" /></svg>
+                Résumé
               </a>
             </div>
 
@@ -86,6 +97,8 @@ export default function HeroSection() {
                 href="https://github.com/meWasim"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open GitHub profile"
+                data-tooltip="GitHub"
                 className="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -94,6 +107,8 @@ export default function HeroSection() {
               </a>
               <a
                 href="mailto:alfwasim@gmail.com"
+                aria-label="Send an email"
+                data-tooltip="Send an email"
                 className="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,6 +119,8 @@ export default function HeroSection() {
                 href="https://linkedin.com/in/alfwasim"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open LinkedIn profile"
+                data-tooltip="LinkedIn"
                 className="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -117,11 +134,11 @@ export default function HeroSection() {
           <div ref={rightRef} className="fade-in-right flex justify-center md:justify-end">
             <div className="relative">
               {/* Gradient Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl blur-3xl opacity-20"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-violet-500 via-fuchsia-500 to-amber-400 rounded-3xl blur-3xl opacity-30"></div>
               
               {/* Image Container - No Border, Larger */}
               <div className="relative">
-                <div className="w-96 h-[480px] bg-gradient-to-br from-gray-300 to-gray-400 dark:from-gray-700 dark:to-gray-600 rounded-3xl overflow-hidden flex items-center justify-center group cursor-pointer relative shadow-2xl">
+                <div className="h-[440px] w-[min(100vw-2rem,28rem)] border border-white/70 bg-gradient-to-br from-violet-100 via-fuchsia-100 to-amber-100 dark:border-slate-700 dark:from-slate-800 dark:via-violet-950 dark:to-slate-900 rounded-3xl overflow-hidden flex items-center justify-center group cursor-pointer relative shadow-2xl sm:h-[520px] sm:w-[28rem] lg:h-[570px] lg:w-[30rem]">
                   {profileImage ? (
                     <div className="image-animate w-full h-full overflow-hidden">
                       <img 
@@ -140,7 +157,7 @@ export default function HeroSection() {
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                       </svg>
                       <p className="text-gray-500 dark:text-gray-400 font-semibold">
-                        AI Generated Image
+                        Add your photo
                       </p>
                       <p className="text-sm text-gray-400 dark:text-gray-500 mt-2">
                         Click to upload PNG/JPG
@@ -153,6 +170,7 @@ export default function HeroSection() {
                     type="file"
                     accept="image/png,image/jpeg,image/jpg,image/webp"
                     onChange={handleImageUpload}
+                    aria-label="Upload profile photo"
                     className="absolute inset-0 opacity-0 cursor-pointer"
                   />
                 </div>

@@ -6,6 +6,9 @@ import AboutMe from './components/AboutMe'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Education from './components/Education'
+import Hobbies from './components/Hobbies'
+import Resume from './components/Resume'
+import ProjectsPage from './components/ProjectsPage'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -32,6 +35,10 @@ function App() {
     setDarkMode(prev => !prev)
   }
 
+  if (window.location.pathname === '/projects') {
+    return <ProjectsPage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+  }
+
   return (
     <div className={`min-h-screen transition-colors duration-500 ${darkMode ? 'dark bg-gray-950 text-white' : 'bg-white text-gray-900'} bg-texture`}>
       <Navigation darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
@@ -40,6 +47,8 @@ function App() {
       <Skills />
       <Projects />
       <Education />
+      <Resume />
+      <Hobbies />
       <Contact />
       <Footer />
     </div>

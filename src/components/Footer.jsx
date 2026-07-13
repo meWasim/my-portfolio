@@ -47,8 +47,8 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2">
               <li>
-                <a href="#education" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Education
+                <a href="#journey" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Journey
                 </a>
               </li>
               <li>
@@ -62,7 +62,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <a href="#resume" className="text-gray-400 hover:text-blue-400 transition-colors">
                   Resume
                 </a>
               </li>
@@ -77,6 +77,8 @@ export default function Footer() {
                 href="https://github.com/meWasim"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open GitHub profile"
+                data-tooltip="GitHub"
                 className="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -87,6 +89,8 @@ export default function Footer() {
                 href="https://linkedin.com/in/alfwasim"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open LinkedIn profile"
+                data-tooltip="LinkedIn"
                 className="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -95,6 +99,8 @@ export default function Footer() {
               </a>
               <a
                 href="mailto:alfwasim@gmail.com"
+                aria-label="Send an email"
+                data-tooltip="Send an email"
                 className="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
