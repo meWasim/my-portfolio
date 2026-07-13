@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply transition-colors duration-500;
+  }
+}
+
+/* Minimal texture background */
+@layer utilities {
+  .bg-texture {
+    background-image: 
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(59, 130, 246, 0.03) 8px, rgba(59, 130, 246, 0.03) 10px),
+      repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(147, 51, 234, 0.02) 8px, rgba(147, 51, 234, 0.02) 10px),
+      radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.02) 0%, transparent 50%);
+    background-attachment: fixed;
+    animation: textureShift 20s ease-in-out infinite;
+  }
+
+  .dark .bg-texture {
+    background-image: 
+      repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(96, 165, 250, 0.05) 8px, rgba(96, 165, 250, 0.05) 10px),
+      repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(168, 85, 247, 0.04) 8px, rgba(168, 85, 247, 0.04) 10px),
+      radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+    animation: textureShift 20s ease-in-out infinite;
+  }
+
+  /* Subtle texture animation */
+  @keyframes textureShift {
+    0%, 100% {
+      background-position: 0 0;
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Image animation */
+  @keyframes imageFloat {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      transform: translateY(-10px) scale(1.02);
+    }
+  }
+
+  .image-animate {
+    animation: imageFloat 3s ease-in-out infinite;
+  }
+
+  /* Fade in animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .fade-in-left {
+    animation: fadeInLeft 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .fade-in-right {
+    animation: fadeInRight 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .fade-in-scale {
+    animation: fadeInScale 0.6s ease-out forwards;
+    opacity: 0;
+  }
+}
