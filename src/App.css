@@ -1,1 +1,80 @@
 /* App specific styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light dark; scroll-behavior: smooth; }
+  body { @apply transition-colors duration-500; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+}
+
+@layer utilities {
+  .bg-texture { background-image: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(59, 130, 246, .03) 8px, rgba(59, 130, 246, .03) 10px), repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(147, 51, 234, .02) 8px, rgba(147, 51, 234, .02) 10px), radial-gradient(circle at 20% 50%, rgba(59, 130, 246, .02) 0%, transparent 50%); background-attachment: fixed; animation: textureShift 20s ease-in-out infinite; }
+  .dark .bg-texture { background-image: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(96, 165, 250, .05) 8px, rgba(96, 165, 250, .05) 10px), repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(168, 85, 247, .04) 8px, rgba(168, 85, 247, .04) 10px), radial-gradient(circle at 20% 50%, rgba(59, 130, 246, .03) 0%, transparent 50%); background-attachment: fixed; animation: textureShift 20s ease-in-out infinite; }
+  @keyframes textureShift { 0%, 100% { background-position: 0 0; opacity: .7; } 50% { opacity: 1; } }
+  @keyframes imageFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.02); } }
+  .image-animate { animation: imageFloat 3s ease-in-out infinite; }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeInScale { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+  .fade-in-up { animation: fadeInUp .6s ease-out forwards; opacity: 0; }
+  .fade-in-left { animation: fadeInLeft .6s ease-out forwards; opacity: 0; }
+  .fade-in-right { animation: fadeInRight .6s ease-out forwards; opacity: 0; }
+  .fade-in-scale { animation: fadeInScale .6s ease-out forwards; opacity: 0; }
+  .text-gradient { @apply bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent; }
+  .hero-orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .3; pointer-events: none; animation: orbFloat 9s ease-in-out infinite; }
+  .hero-orb-one { width: 18rem; height: 18rem; background: #c084fc; top: 6rem; left: -8rem; }
+  .hero-orb-two { width: 15rem; height: 15rem; background: #fbbf24; right: -5rem; bottom: 1rem; animation-delay: -4s; }
+  .signpost-route { position: relative; z-index: 10; display: grid; justify-items: center; gap: .85rem; padding: 1rem 0 1.5rem; isolation: isolate; }
+  .signpost-route::before { content: ''; position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: .7rem; transform: translateX(-50%); border-radius: 999px; background: linear-gradient(90deg, #dbeafe, #fff, #cbd5e1); box-shadow: 0 0 0 3px rgb(255 255 255 / .75), 0 8px 18px rgb(15 23 42 / .15); }
+  .sign-stop { z-index: 1; display: flex; width: 100%; min-height: 4.9rem; align-items: center; }
+  .sign-board { position: relative; z-index: 1; display: flex; width: calc(50% + .3rem); min-height: 4.35rem; align-items: center; gap: .7rem; border: 0; padding: .75rem 1.2rem; color: white; isolation: isolate; filter: drop-shadow(0 8px 8px rgb(15 23 42 / .15)); transition: transform .25s ease, filter .25s ease; }
+  .sign-board::before { content: ''; position: absolute; inset: -.26rem; z-index: -1; background: white; clip-path: inherit; filter: drop-shadow(0 2px 1px rgb(15 23 42 / .15)); }
+  .sign-left { justify-content: flex-start; }
+  .sign-right { justify-content: flex-end; }
+  .sign-left .sign-board { margin-right: 50%; border-radius: .5rem 0 0 .5rem; clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%, .8rem 50%); padding-left: 1.6rem; }
+  .sign-right .sign-board { margin-left: 50%; border-radius: 0 .5rem .5rem 0; clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%); padding-left: 1.7rem; }
+  .sign-icon { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; border-radius: 999px; background: rgb(255 255 255 / .22); font-size: 1rem; }
+  .sign-board-copy { position: relative; z-index: 2; overflow: visible; text-shadow: 0 1px 2px rgb(15 23 42 / .35); }
+  .sign-kind { display: inline-flex; width: max-content; border: 1px solid rgb(255 255 255 / .42); border-radius: 999px; padding: .12rem .42rem; background: rgb(15 23 42 / .15); color: white; font-size: .56rem; font-weight: 800; letter-spacing: .07em; line-height: 1; text-transform: uppercase; }
+  .sign-kind-work { background: rgb(76 29 149 / .28); }
+  .sign-kind-education { background: rgb(3 105 161 / .28); }
+  .journey-tree-new::before { content: ''; position: absolute; left: 1rem; top: 1.5rem; bottom: 1.5rem; width: 2px; border-radius: 999px; background: linear-gradient(#8b5cf6 0%, #a855f7 50%, #0ea5e9 70%, #06b6d4 100%); opacity: .7; }
+  .journey-node { position: absolute; z-index: 1; top: 1.1rem; left: 0; display: grid; width: 2rem; height: 2rem; place-items: center; border: 3px solid white; border-radius: 999px; color: white; font-size: .86rem; box-shadow: 0 4px 12px rgb(15 23 42 / .18); }
+  .dark .journey-node { border-color: #0f172a; }
+  .sign-detail-hint { display: grid; width: 1.25rem; height: 1.25rem; place-items: center; margin-left: auto; flex: 0 0 auto; border: 1px solid rgb(255 255 255 / .7); border-radius: 999px; font-size: .7rem; font-weight: 900; }
+  .sign-board:focus-visible { outline: 3px solid rgb(255 255 255); outline-offset: 4px; }
+  .sign-stop:hover .sign-board, .sign-stop:focus-within .sign-board { transform: scale(1.04); filter: drop-shadow(0 12px 12px rgb(15 23 42 / .24)); }
+  .sign-tooltip { pointer-events: none; position: absolute; z-index: 100; top: calc(100% + .55rem); width: min(22rem, 92vw); transform: translate(-50%, -.35rem) scale(.97); border: 1px solid rgb(167 139 250 / .55); border-radius: 1rem; background: rgb(15 23 42 / .99); padding: 1rem; opacity: 0; box-shadow: 0 20px 50px rgb(2 6 23 / .45); transition: opacity .2s ease, transform .2s ease; }
+  .sign-left .sign-tooltip { left: 25%; }
+  .sign-right .sign-tooltip { left: 75%; }
+  .tooltip-up .sign-tooltip { top: auto; bottom: calc(100% + .55rem); transform: translate(-50%, .35rem) scale(.97); }
+  .sign-stop:hover .sign-tooltip, .sign-stop:focus-within .sign-tooltip, .sign-stop.is-open .sign-tooltip { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+  .dark .signpost-route::before { background: linear-gradient(90deg, #334155, #e2e8f0, #475569); box-shadow: 0 0 0 3px rgb(15 23 42 / .9), 0 8px 18px rgb(0 0 0 / .4); }
+  .dark .sign-board::before { background: #cbd5e1; }
+  .dark .sign-board { filter: drop-shadow(0 10px 12px rgb(0 0 0 / .45)); }
+  .dark .sign-stop:hover .sign-board, .dark .sign-stop:focus-within .sign-board { filter: drop-shadow(0 14px 16px rgb(0 0 0 / .6)); }
+  .dark .sign-tooltip { border-color: rgb(196 181 253 / .7); background: rgb(2 6 23 / .99); box-shadow: 0 22px 55px rgb(0 0 0 / .65); }
+  .journey-route::before { content: ''; position: absolute; left: 1.35rem; top: 1.5rem; bottom: 1.5rem; width: 3px; border-radius: 999px; background: linear-gradient(#8b5cf6, #ec4899, #f59e0b, #10b981); background-size: 100% 220%; animation: routeFlow 5s linear infinite; opacity: .8; }
+  .journey-route::after { content: ''; position: absolute; left: .95rem; top: 1.4rem; bottom: 1.4rem; width: .8rem; background: radial-gradient(circle, rgb(255 255 255 / .9) 1.5px, transparent 2px) center top / 100% 13px repeat-y; opacity: .8; pointer-events: none; }
+  .route-marker { animation: gentleBob 3s ease-in-out infinite; }
+  .route-stop:nth-child(2n) .route-marker { animation-delay: -1s; }
+  .route-tooltip { pointer-events: none; position: absolute; z-index: 20; left: calc(100% + 1rem); top: 50%; width: min(21rem, calc(100vw - 5rem)); transform: translate(-.5rem, -50%) scale(.97); border: 1px solid rgb(167 139 250 / .45); border-radius: 1rem; background: rgb(15 23 42 / .98); padding: 1rem; opacity: 0; box-shadow: 0 18px 45px rgb(15 23 42 / .3); transition: opacity .2s ease, transform .2s ease; }
+  .route-tooltip::before { content: ''; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); border: .45rem solid transparent; border-right-color: rgb(15 23 42); }
+  .route-stop:hover .route-tooltip, .route-stop:focus-visible .route-tooltip { opacity: 1; transform: translate(0, -50%) scale(1); }
+  @keyframes routeFlow { from { background-position: center 0; } to { background-position: center 220%; } }
+  @keyframes gentleBob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+  @keyframes orbFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(25px, -18px) scale(1.1); } }
+  [data-tooltip] { position: relative; }
+  [data-tooltip]::after { content: attr(data-tooltip); pointer-events: none; position: absolute; z-index: 60; left: 50%; bottom: calc(100% + .6rem); width: max-content; max-width: 12rem; transform: translate(-50%, .25rem) scale(.96); border-radius: .375rem; background: rgb(15 23 42); padding: .4rem .6rem; color: white; font-size: .7rem; line-height: 1; font-weight: 600; opacity: 0; box-shadow: 0 8px 20px rgb(15 23 42 / .2); transition: opacity .18s ease, transform .18s cubic-bezier(.34, 1.56, .64, 1); }
+  [data-tooltip]::before { content: ''; pointer-events: none; position: absolute; z-index: 60; left: 50%; bottom: calc(100% + .35rem); transform: translateX(-50%); border: 4px solid transparent; border-top-color: rgb(15 23 42); opacity: 0; transition: opacity .18s ease; }
+  [data-tooltip]:hover::after, [data-tooltip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  [data-tooltip]:hover::before, [data-tooltip]:focus-visible::before { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  @media (max-width: 1023px) { .route-tooltip { left: 1rem; right: 1rem; top: calc(100% + .6rem); width: auto; transform: translateY(-.35rem) scale(.98); } .route-tooltip::before { right: auto; left: 1.5rem; top: auto; bottom: 100%; transform: none; border-right-color: transparent; border-bottom-color: rgb(15 23 42); } .route-stop:hover .route-tooltip, .route-stop:focus-visible .route-tooltip { transform: translateY(0) scale(1); } .route-stop:has(.route-tooltip:hover) { z-index: 30; } }
+  @media (max-width: 640px) { .signpost-route::before { left: 1.1rem; } .sign-stop { min-height: 5.2rem; padding-left: 2.1rem; } .sign-board, .sign-left .sign-board, .sign-right .sign-board { width: 100%; min-height: 5rem; margin: 0; clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%, .8rem 50%); padding-left: 1.6rem; padding-right: 1.8rem; } .sign-tooltip, .sign-left .sign-tooltip, .sign-right .sign-tooltip { left: 2.1rem; right: auto; top: calc(100% + .25rem); width: calc(100% - 2.1rem); transform: translateY(-.35rem) scale(.98); } .sign-stop:hover .sign-tooltip, .sign-stop:focus-within .sign-tooltip, .sign-stop.is-open .sign-tooltip { transform: translateY(0) scale(1); } }
+  @media (max-width: 640px) { .journey-tree-new::before { left: .9rem; } .journey-node { left: -.1rem; width: 1.9rem; height: 1.9rem; } }
+  @media (max-width: 640px) { .tooltip-up .sign-tooltip { top: auto; bottom: calc(100% + .25rem); transform: translateY(.35rem) scale(.98); } .tooltip-up:hover .sign-tooltip, .tooltip-up:focus-within .sign-tooltip, .tooltip-up.is-open .sign-tooltip { transform: translateY(0) scale(1); } }
+  @media (max-width: 380px) { .hero-orb { opacity: .18; } }
+}

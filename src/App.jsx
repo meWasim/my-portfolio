@@ -7,7 +7,7 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Education from './components/Education'
 import Hobbies from './components/Hobbies'
-import Resume from './components/Resume'
+// import Resume from './components/Resume'
 import ProjectsPage from './components/ProjectsPage'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -47,7 +47,7 @@ function App() {
       <Skills />
       <Projects />
       <Education />
-      <Resume />
+      {/* <Resume /> */}
       <Hobbies />
       <Contact />
       <Footer />

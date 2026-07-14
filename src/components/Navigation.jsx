@@ -3,7 +3,7 @@ import { useState } from 'react'
 export default function Navigation({ darkMode, toggleDarkMode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const navItems = ['Home', 'About', 'Skills', 'Projects', 'Journey', 'Resume', 'Hobbies', 'Contact']
+  const navItems = ['Home', 'About', 'Skills', 'Projects', 'Journey', 'Hobbies', 'Contact']
 
   return (
     <nav className={`sticky top-0 z-50 ${darkMode ? 'bg-slate-950/90 backdrop-blur-xl' : 'bg-white/80 backdrop-blur-xl'} border-b ${darkMode ? 'border-slate-800' : 'border-slate-200/80'}`}>
